@@ -1,0 +1,39 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, email, address, social } from "../data/site";
+const future = ["Проєкти", "Технології", "Здані об'єкти", "Будуємо зараз", "Корисно знати"];
+---
+<Section id="contacts" rec="SM-R010,W-R25" class="contacts">
+  <div class="container contacts__grid">
+    <div class="contacts__main" data-reveal>
+      <h2>Офіс на Щирецькій, 12</h2>
+      <p class="contacts__phones">
+        {phones.map((p, i) => (
+          <>
+            {i > 0 && <span class="contacts__sep" aria-hidden="true">/</span>}
+            <a class="phone" href={`tel:${p.tel}`}>{p.text}</a>
+          </>
+        ))}
+      </p>
+      <p class="contacts__line"><a class="mail" href={`mailto:${email}`}>{email}</a></p>
+      <address class="contacts__line">{address}</address>
+      <ul class="contacts__social">
+        <li><a href={social.instagram} rel="noopener noreferrer" target="_blank">Instagram</a></li>
+        <li><a href={social.facebook} rel="noopener noreferrer" target="_blank">Facebook</a></li>
+      </ul>
+      <a class="btn btn--gold" href="#prices">Отримати розрахунок</a>
+    </div>
+    <footer class="foot" data-reveal style="--reveal-delay:100ms">
+      <p class="foot__legal">ТОВ «АРТХАУС БУД»</p>
+      <ul class="foot__links" aria-label="Розділи, що з'являться">
+        {future.map((f) => <li><FutureLink note="Розділ у розробці">{f}</FutureLink></li>)}
+      </ul>
+      <ul class="foot__langs" aria-label="Мовні версії">
+        <li><FutureLink note="Розділ у розробці">PL</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">CS</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">EN</FutureLink></li>
+      </ul>
+    </footer>
+  </div>
+</Section>

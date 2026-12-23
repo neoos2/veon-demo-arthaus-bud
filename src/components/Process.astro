@@ -1,0 +1,26 @@
+---
+import Section from "./Section.astro";
+const steps = [
+  { t: "Заявка", d: "Телефоном або листом: площа, технологія, поверховість." },
+  { t: "Виїзд на ділянку", d: "Дивимося ділянку на місці: від неї залежить фундамент." },
+  { t: "Проєкт", d: "Проєкт будинку під вашу ділянку й побажання." },
+  { t: "Вартість і термін", d: "Кошторис і строки фіксуємо в договорі." },
+  { t: "Будівництво", d: "Монтаж каркаса власною бригадою." },
+  { t: "Здача будинку", d: "Передаємо будинок під ключ." },
+];
+---
+<Section id="process" rec="W-R06" class="process">
+  <div class="container">
+    <h2 data-reveal>Від заявки до ключів — шість кроків</h2>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="step__n" data-v={i + 1} aria-hidden="true"></span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="process__claim">Будинок під ключ — за 3 місяці.</p>
+  </div>
+</Section>

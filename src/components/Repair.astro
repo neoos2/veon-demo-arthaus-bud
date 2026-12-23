@@ -1,0 +1,29 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones } from "../data/site";
+---
+<Section id="repair" rec="W-R09" class="repair">
+  <div class="container repair__grid">
+    <div class="repair__text" data-reveal>
+      <h2>Ремонт під ключ у Львові та області</h2>
+      <p class="repair__lead">Ремонт квартир і будинків. Ціни вказані за м², повний прайс — у розробці.</p>
+      <dl class="repair__prices">
+        <div><dt>Фарбування стін</dt><dd>від <span class="num">60</span> грн/м²</dd></div>
+        <div><dt>Плитка на підлогу</dt><dd>від <span class="num">250</span> грн/м²</dd></div>
+      </dl>
+      <div class="repair__actions">
+        <a class="btn btn--ink" href={`tel:${phones[0].tel}`}>Зателефонувати</a>
+        <FutureLink class="btn btn--outline" note="Розділ у розробці">Прайс на ремонт</FutureLink>
+      </div>
+    </div>
+    <figure class="repair__a" data-reveal style="--reveal-delay:80ms">
+      <img src="img/repair-before-after-768.webp" srcset="img/repair-before-after-480.webp 480w, img/repair-before-after-768.webp 768w, img/repair-before-after-1000.webp 1000w" sizes="(min-width: 900px) 34vw, 90vw" width="1000" height="909" alt="Стіна з цегли до ремонту і та сама кімната після ремонту" loading="lazy" decoding="async" />
+      <figcaption>До і після</figcaption>
+    </figure>
+    <figure class="repair__b" data-reveal style="--reveal-delay:160ms">
+      <img src="img/repair-interior-768.webp" srcset="img/repair-interior-480.webp 480w, img/repair-interior-768.webp 768w, img/repair-interior-1024.webp 1024w" sizes="(min-width: 900px) 34vw, 90vw" width="1024" height="682" alt="Інтер'єр квартири після ремонту: вітальня зі зонуванням рейками" loading="lazy" decoding="async" />
+      <figcaption>Інтер'єр після ремонту</figcaption>
+    </figure>
+  </div>
+</Section>

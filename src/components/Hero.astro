@@ -1,0 +1,46 @@
+---
+import Section from "./Section.astro";
+import { techs, floors, phones } from "../data/site";
+// bar height share: price scaled between $250 and $520 so differences are visible; the numbers are the real rates.
+const share = (v: number) => ((v - 250) / (520 - 250)).toFixed(3);
+---
+<Section id="hero" rec="W-R01,GA-R01,MA-R04,W-R23,SE-R004,SE-R001,SE-R002,W-R20" class="hero">
+  <div class="container hero__grid">
+    <h1 class="hero__title">
+      <span class="hero__line">Каркасні будинки під ключ</span>
+      <span class="hero__line"> від <span class="hero__price">$350</span> за м²</span>
+    </h1>
+    <div class="hero__copy">
+      <p class="hero__lead">Каркасні, ЕКО з коноплі та панельно-каркасні. Офіс у Львові, будуємо по Україні, у Польщі та Словаччині.</p>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="#prices">Отримати розрахунок</a>
+        <a class="btn btn--outline-field" href={`tel:${phones[0].tel}`}>Зателефонувати</a>
+      </div>
+      <p class="hero__note">Для будинків від 130 м². Доставка й монтаж по Україні включені, фундамент окремо.</p>
+    </div>
+    <figure class="bars" data-reveal>
+      <figcaption class="visually-hidden">Ціни за м² для будинків від 130 м²: мінвата $350–400, ПІР $370–420, ЕКО з коноплі $450–500 залежно від поверховості.</figcaption>
+      <div class="bars__groups">
+        {techs.map((t) => (
+          <a class="bars__group" href="#prices" data-pick={t.id} aria-label={`Порахувати будинок: ${t.short}`}>
+            <span class="bars__cols" aria-hidden="true">
+              {floors.map((f, i) => (
+                <span class="bar" style={`--h:${share(t.rate[f.id])};--i:${i}`} data-v={t.rate[f.id]} data-f={f.label}><span class="bar__fill"></span></span>
+              ))}
+            </span>
+            <span class="bars__floors" aria-hidden="true">{floors.map((f) => <span>{f.label}</span>)}</span>
+            <span class="bars__name">{t.short}</span>
+            <span class="bars__range" data-v={`${Math.min(...Object.values(t.rate))}–${Math.max(...Object.values(t.rate))}`}></span>
+          </a>
+        ))}
+      </div>
+      <p class="bars__legend" aria-hidden="true">$ за м² · кількість поверхів під стовпчиком</p>
+    </figure>
+  </div>
+  <div class="container hero__strip">
+    <picture>
+      <source media="(min-width: 700px)" type="image/webp" srcset="img/hero-wide-768.webp 768w, img/hero-wide-1024.webp 1024w" sizes="(min-width: 1400px) 1320px, 100vw" />
+      <img src="img/hero-768.webp" srcset="img/hero-480.webp 480w, img/hero-768.webp 768w" sizes="100vw" width="1024" height="768" alt="Дерев'яний каркас двоповерхового будинку на фундаменті, будівельний майданчик" fetchpriority="high" />
+    </picture>
+  </div>
+</Section>

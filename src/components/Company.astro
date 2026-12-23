@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+const years = [
+  { y: "2008", t: "Старт як «Файна Хата»: польсько-український проєкт, підлога і двері." },
+  { y: "2010", t: "Продаж будинків канадських технологій і супровід будівництва." },
+  { y: "2015", t: "Ребрендинг: марка АртХаус Буд, власне виготовлення каркасних будинків." },
+];
+const cities = ["Львів (центральний офіс)", "Київ", "Івано-Франківськ", "Харків", "Вінниця", "Чернівці"];
+---
+<Section id="company" rec="W-R11" class="company">
+  <div class="container">
+    <h2 data-reveal>З 2008 року — від підлоги до будинків</h2>
+    <ol class="years">
+      {years.map((r, i) => (
+        <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <span class="years__y num">{r.y}</span>
+          <p>{r.t}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="company__row">
+      <p class="company__scale">У портфоліо близько 250 проєктів, зданих близько 80 будинків.</p>
+      <div class="company__geo">
+        <h3>Де працюємо</h3>
+        <ul class="geo__cities">
+          {cities.map((c) => <li>{c}</li>)}
+        </ul>
+        <ul class="geo__eu">
+          <li><FutureLink note="Розділ у розробці">Будуємо у Польщі</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Будуємо у Словаччині</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Про компанію</FutureLink></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

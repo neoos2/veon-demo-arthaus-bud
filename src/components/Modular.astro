@@ -1,0 +1,24 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { email } from "../data/site";
+const mail = `mailto:${email}?subject=${encodeURIComponent("Модульний будинок MONBLAN70")}`;
+---
+<Section id="modular" rec="W-R07" class="modular">
+  <div class="container modular__grid">
+    <div class="modular__head" data-reveal>
+      <h2>MONBLAN70 — 34 м² з терасою</h2>
+      <p class="modular__price"><span class="num">27 000</span><span class="modular__cur"> $</span></p>
+      <p class="modular__lead">Модульний будинок з терасою: готова пропозиція з фіксованою ціною.</p>
+    </div>
+    <dl class="modular__facts" data-reveal style="--reveal-delay:100ms">
+      <div><dt>Гарантія на каркас</dt><dd><span class="num">50</span> років</dd></div>
+      <div><dt>Виготовлення</dt><dd>від <span class="num">3</span> місяців</dd></div>
+      <div><dt>Виробництво</dt><dd>Луцьк</dd></div>
+    </dl>
+    <div class="modular__actions" data-reveal style="--reveal-delay:160ms">
+      <a class="btn btn--ink" href={mail}>Написати</a>
+      <FutureLink class="btn btn--outline" note="Розділ у розробці">Каталог модульних будинків</FutureLink>
+    </div>
+  </div>
+</Section>

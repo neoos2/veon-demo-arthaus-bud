@@ -1,0 +1,170 @@
+---
+import Section from "./Section.astro";
+import { techs, floors, surcharge, email, phones } from "../data/site";
+
+const initial = { tech: "min", floor: "1.5", area: 150 };
+const t0 = techs.find((t) => t.id === initial.tech)!;
+const rate0 = t0.rate["1.5"];
+const sum0 = Math.round(rate0 * initial.area * (1 + (surcharge(initial.area) ?? 0)));
+const fmt = (n: number) => new Intl.NumberFormat("uk-UA").format(n);
+const maxRate = 500 * 1.15;
+const body0 = [
+  "Параметри будинку з калькулятора:",
+  `Технологія: ${t0.name}`,
+  "Поверховість: 1,5",
+  `Площа: ${initial.area} м²`,
+  `Орієнтовна сума без фундаменту: $${fmt(sum0)}`,
+].join("\n");
+const mail0 = `mailto:${email}?subject=${encodeURIComponent("Розрахунок будинку")}&body=${encodeURIComponent(body0)}`;
+---
+<Section id="prices" rec="W-R02" class="prices">
+  <div class="container prices__grid">
+    <header class="prices__head" data-reveal>
+      <h2>Порахуйте будинок до виїзду на ділянку</h2>
+      <p class="prices__intro">Ставки такі самі, як у кошторисі. Ціна включає доставку й монтаж по Україні. Фундамент рахується окремо.</p>
+    </header>
+
+    <div class="prices__table" data-reveal style="--reveal-delay:80ms">
+      <table class="rates">
+        <caption>Ціна за м², $, для будинків від 130 м²</caption>
+        <thead>
+          <tr><th scope="col">Технологія</th>{floors.map((f) => <th scope="col">{f.label} пов.</th>)}</tr>
+        </thead>
+        <tbody>
+          {techs.map((t) => (
+            <tr>
+              <th scope="row">{t.name}</th>
+              {floors.map((f) => <td class="num">{t.rate[f.id]}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h3 class="prices__sub">Менші площі</h3>
+      <ul class="rules">
+        <li><span class="rules__area">100–130 м²</span><span class="rules__what">надбавка <span class="num">+10 %</span></span></li>
+        <li><span class="rules__area">60–100 м²</span><span class="rules__what">надбавка <span class="num">+15 %</span></span></li>
+        <li><span class="rules__area">до 60 м²</span><span class="rules__what">ціна індивідуально</span></li>
+      </ul>
+      <p class="prices__foundation">Фундамент не входить у ціну. Він залежить від ділянки; при відносно рівній ділянці це орієнтовно <span class="num">30 $</span> за м² площі забудови. Площа рахується по кожному поверху за зовнішніми розмірами.</p>
+    </div>
+
+    <div class="calc" id="calc" data-calc data-reveal style="--reveal-delay:160ms">
+      <h3 class="calc__title">Ціна вашого будинку</h3>
+      <fieldset class="calc__field">
+        <legend>Технологія</legend>
+        <div class="seg">
+          {techs.map((t) => (
+            <label class="seg__item">
+              <input type="radio" name="tech" value={t.id} checked={t.id === initial.tech} />
+              <span>{t.short}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="calc__field">
+        <legend>Поверховість</legend>
+        <div class="seg">
+          {floors.map((f) => (
+            <label class="seg__item">
+              <input type="radio" name="floor" value={f.id} checked={f.id === initial.floor} />
+              <span>{f.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="calc__field">
+        <label for="calc-area">Площа, м²</label>
+        <input id="calc-area" class="input" name="area" type="number" inputmode="numeric" min="20" max="1000" step="5" value={initial.area} aria-describedby="calc-area-hint" />
+        <p id="calc-area-hint" class="calc__hint">Загальна площа всіх поверхів. До 60 м² ціна індивідуально.</p>
+      </div>
+
+      <div class="calc__result" aria-live="polite">
+        <p class="calc__label">Орієнтовно, без фундаменту</p>
+        <p class="calc__sum"><span class="calc__cur">$</span><span class="calc__value num" data-sum>{fmt(sum0)}</span></p>
+        <p class="calc__detail" data-detail>{`${rate0} $ за м² · площа від 130 м² без надбавки`}</p>
+      </div>
+
+      <div class="calc__bars" aria-hidden="true" data-bars>
+        {techs.map((t) => (
+          <span class={`cbar${t.id === initial.tech ? " is-on" : ""}`} data-t={t.id} style={`--h:${(t.rate["1.5"] / maxRate).toFixed(3)}`}>
+            <span class="cbar__fill"></span>
+            <span class="cbar__name">{t.short}</span>
+          </span>
+        ))}
+      </div>
+
+      <div class="calc__actions">
+        <a class="btn btn--gold" href={mail0} data-mail>Надіслати параметри</a>
+        <a class="btn btn--outline-field" href={`tel:${phones[0].tel}`}>Зателефонувати</a>
+      </div>
+      <p class="calc__note">Точний кошторис — після виїзду на ділянку. Лист відкриється у вашій поштовій програмі з уже вписаними параметрами.</p>
+    </div>
+  </div>
+</Section>
+<script>
+  import { techs, surcharge, email } from "../data/site";
+  const root = document.querySelector<HTMLElement>("[data-calc]");
+  if (root) {
+    const fmt = new Intl.NumberFormat("uk-UA");
+    const sumEl = root.querySelector<HTMLElement>("[data-sum]")!;
+    const cur = root.querySelector<HTMLElement>(".calc__cur")!;
+    const detail = root.querySelector<HTMLElement>("[data-detail]")!;
+    const mail = root.querySelector<HTMLAnchorElement>("[data-mail]")!;
+    const area = root.querySelector<HTMLInputElement>("#calc-area")!;
+    const bars = Array.from(root.querySelectorAll<HTMLElement>(".cbar"));
+    const maxRate = 500 * 1.15;
+    const floorLabel: Record<string, string> = { "1": "1", "1.5": "1,5", "2": "2" };
+    const checked = (n: string) => root.querySelector<HTMLInputElement>(`input[name=${n}]:checked`)!.value;
+
+    const update = () => {
+      const tech = techs.find((t) => t.id === checked("tech"))!;
+      const fl = checked("floor") as "1" | "1.5" | "2";
+      const a = Number(area.value);
+      const valid = Number.isFinite(a) && a > 0;
+      const extra = valid ? surcharge(a) : null;
+      const rate = tech.rate[fl];
+      let sum: number | null = null;
+      let text: string;
+      if (!valid) text = "Вкажіть площу будинку";
+      else if (extra === null) text = "До 60 м² ціна індивідуально: зателефонуйте або напишіть";
+      else {
+        sum = Math.round(rate * a * (1 + extra));
+        text = extra === 0 ? `${rate} $ за м² · площа від 130 м² без надбавки` : `${rate} $ за м² · надбавка ${Math.round(extra * 100)} % за площу до 130 м²`;
+      }
+      const newText = sum === null ? "індивідуально" : fmt.format(sum);
+      if (sumEl.textContent !== newText) {
+        sumEl.classList.remove("is-swap");
+        void sumEl.offsetWidth;
+        sumEl.classList.add("is-swap");
+      }
+      sumEl.textContent = newText;
+      sumEl.classList.toggle("is-text", sum === null);
+      cur.hidden = sum === null;
+      detail.textContent = text;
+      bars.forEach((b) => {
+        const t = techs.find((x) => x.id === b.dataset.t)!;
+        const r = t.rate[fl] * (1 + (extra ?? 0));
+        b.style.setProperty("--h", (r / maxRate).toFixed(3));
+        b.classList.toggle("is-on", t.id === tech.id);
+      });
+      const body = [
+        "Параметри будинку з калькулятора:",
+        `Технологія: ${tech.name}`,
+        `Поверховість: ${floorLabel[fl]}`,
+        `Площа: ${valid ? a : "—"} м²`,
+        sum === null ? "Сума: індивідуально" : `Орієнтовна сума без фундаменту: $${fmt.format(sum)}`,
+      ].join("\n");
+      mail.href = `mailto:${email}?subject=${encodeURIComponent("Розрахунок будинку")}&body=${encodeURIComponent(body)}`;
+    };
+    root.addEventListener("input", update);
+    root.addEventListener("change", update);
+    // bars in the hero preselect the technology
+    document.querySelectorAll<HTMLElement>("[data-pick]").forEach((el) =>
+      el.addEventListener("click", () => {
+        const r = root.querySelector<HTMLInputElement>(`input[name=tech][value=${el.dataset.pick}]`);
+        if (r) { r.checked = true; update(); }
+      }),
+    );
+    update();
+  }
+</script>

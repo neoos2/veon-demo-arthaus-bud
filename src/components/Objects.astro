@@ -1,0 +1,50 @@
+---
+import Section from "./Section.astro";
+import { villages, srcset } from "../data/site";
+---
+<Section id="objects" rec="W-R04" class="objects">
+  <div class="container">
+    <h2 data-reveal>Будинки в селах навколо Львова</h2>
+    <p class="objects__intro" data-reveal>Фото власних об'єктів АртХаус Буд. Під кожним — село і тип будинку.</p>
+    <div class="objects__grid" data-objects>
+      <ul class="objects__names" aria-label="Обрати село">
+        {villages.map((v, i) => (
+          <li><button type="button" class="vname" data-i={i} aria-pressed={i === 0 ? "true" : "false"}>{v.name}</button></li>
+        ))}
+      </ul>
+      <ol class="objects__stage">
+        {villages.map((v, i) => (
+          <li class={`shot${i === 0 ? " is-on" : ""}`} data-i={i}>
+            <figure>
+              <img
+                src={`img/${v.id}-768.webp`}
+                srcset={srcset(v.id, v.max)}
+                sizes="(min-width: 900px) 58vw, 82vw"
+                width="768" height="512"
+                alt={`${v.name} · ${v.type}`}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+              <figcaption><strong>{v.name}</strong><span>{v.type}</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Section>
+<script>
+  const root = document.querySelector<HTMLElement>("[data-objects]");
+  if (root) {
+    const names = Array.from(root.querySelectorAll<HTMLButtonElement>(".vname"));
+    const shots = Array.from(root.querySelectorAll<HTMLElement>(".shot"));
+    const show = (i: number) => {
+      names.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      shots.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      const img = shots[i].querySelector("img");
+      if (img) img.loading = "eager";
+    };
+    names.forEach((b, i) => b.addEventListener("click", () => show(i)));
+    names.forEach((b, i) => b.addEventListener("mouseenter", () => { const img = shots[i].querySelector("img"); if (img) img.loading = "eager"; }));
+  }
+</script>

@@ -1,0 +1,39 @@
+---
+import { phones } from "../data/site";
+const nav = [
+  { href: "#prices", label: "Ціни" },
+  { href: "#objects", label: "Об'єкти" },
+  { href: "#process", label: "Як будуємо" },
+  { href: "#modular", label: "Модульні" },
+  { href: "#repair", label: "Ремонт" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-rec="W-R14">
+  <div class="site-header__bar container">
+    <a class="brand" href="#top" aria-label="АртХаус Буд — на початок сторінки">
+      <img src="img/logo.png" width="66" height="62" alt="" class="brand__mark" />
+      <span class="brand__name">АртХаус Буд</span>
+    </a>
+    <nav class="main-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="header-phone" href={`tel:${phones[0].tel}`}>{phones[0].text}</a>
+    <details class="menu">
+      <summary><span class="menu__label">Меню</span><span class="menu__icon" aria-hidden="true"></span></summary>
+      <nav class="menu__panel" aria-label="Розділи сторінки (меню)">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+        <a class="menu__phone" href={`tel:${phones[0].tel}`}>{phones[0].text}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".menu");
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.removeAttribute("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu?.removeAttribute("open"); });
+</script>

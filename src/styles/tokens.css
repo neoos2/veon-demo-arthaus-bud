@@ -1,0 +1,73 @@
+/* Hallmark · shape: price-first split hero over a blue field · genre: modern-minimal · theme: custom · job: hire · idea: "Відкритий кошторис: головна рахує будинок так само, як АртХаус Буд, і показує це на справжніх будинках у селах навколо Львова" · vibe: "чесний кошторис, дерево, золото цін"
+ * paper: #F2F5F5 · accent: #E2A300 on #0C1421, #8A6100 on light · display: Geologica 700 SHRP 100 · body: Geologica 400 (IBM Plex Mono 400 for numbers only) · hero: price headline over blue field with three gold bar groups, panorama of a timber frame on the bottom edge · nav: light sticky bar, six anchors and phone as text · footer: part of the blue contacts block · imagery: client photos · signature: calculator that returns a sum without asking for a phone
+ * axes: stone/geometric-sharp/gold · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, client photos are 1024 px documentary shots; kept them at 7 of 12 columns with a light desaturating tone instead of full-bleed */
+/* Hallmark · waive 23 · hero gold bars are the price data itself, 1280 fold only, posture committed declared above · concept.md: gold = prices and action */
+/* Hallmark · dismissed 28a · checked: Repair is the sixth block, about 4300 px below the fold, so its lazy image is not the LCP; the LCP is the hero image with fetchpriority=high */
+/* Hallmark · dismissed 41 · checked: accent-ink #8A6100 is only used as text and border colour on the light paper (contrast above 4.5:1 there), never on top of the accent fill; the accent fill carries dark text */
+/* Hallmark · answered F20 · the 2 + 1 at 1440 is the prices block: heading and rate table stacked in the left column, the sticky calculator spanning both rows on the right, not a card grid with an orphan */
+/* Hallmark · answered F4 · gold button sits on the blue field and ink button on the light paper: one filled primary per surface, never side by side; the rest are outline or dashed */
+/* Client design tokens, filled from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colors */
+  --color-bg: #F2F5F5;
+  --color-bg-2: #E4E9E8;
+  --color-text: #0C1421;
+  --color-muted: #4A5157;
+  --color-field: #0C1421;
+  --color-field-text: #F2F5F5;
+  --color-field-muted: #9AA6B2;
+  --color-accent: #E2A300;
+  --color-accent-ink: #8A6100;
+  --color-line: #6B7378;
+  --color-line-soft: #C3CBCA;
+  --color-line-field: #6B7682;
+  --color-line-field-soft: #26324A;
+  --color-error: #B3261E;
+  --color-error-field: #FFB4A9;
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Geologica", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-0: 1.0625rem;
+  --fs-1: 1.3125rem;
+  --fs-2: 1.6875rem;
+  --fs-3: 2.125rem;
+  --fs-4: 3.3125rem;
+  --fs-display: clamp(2.25rem, 5.4vw, 5rem);
+  --fs-sum: clamp(3.5rem, 10vw, 8rem);
+  --fs-small: 0.9375rem;
+
+  /* shape */
+  --radius: 2px;
+  --radius-photo: 0;
+
+  /* rhythm 8 / 16 / 24 / 40 / 64 / 96 / 144 */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 40px;
+  --s-5: 64px;
+  --s-6: 96px;
+  --s-7: 144px;
+  --section-y: clamp(64px, 4rem + 4vw, 144px);
+  --space: clamp(20px, 5vw, 80px);
+  --container: 1320px;
+  --header-h: 64px;
+  --tap: 48px;
+
+  /* breakpoints (documentation: 640 / 900 / 1100 / 1320) */
+  --bp-sm: 640px;
+  --bp-md: 900px;
+  --bp-lg: 1100px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 500ms;
+  --dur-ui: 220ms;
+  --dur-photo: 320ms;
+  --dur-bars: 600ms;
+  --reveal-shift: 8px;
+}

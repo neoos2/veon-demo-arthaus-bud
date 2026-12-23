@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import Prices from "../components/Prices.astro";
+import Objects from "../components/Objects.astro";
+import Process from "../components/Process.astro";
+import Modular from "../components/Modular.astro";
+import Repair from "../components/Repair.astro";
+import Company from "../components/Company.astro";
+import Contacts from "../components/Contacts.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { phones, email, social } from "../data/site";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "АртХаус Буд",
+  legalName: "ТОВ «АРТХАУС БУД»",
+  telephone: phones.map((p) => p.tel),
+  email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Щирецька, 12", addressLocality: "Львів", postalCode: "79007", addressCountry: "UA" },
+  sameAs: [social.instagram, social.facebook],
+};
+---
+<Base
+  lang="uk"
+  title="Каркасні будинки під ключ від $350/м² — АртХаус Буд, Львів"
+  description="Каркасні, ЕКО з коноплі та панельно-каркасні будинки під ключ. Ціни за м² відкрито, калькулятор вартості. Офіс у Львові, будуємо по Україні, у Польщі, Словаччині."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <SiteHeader slot="header" />
+  <Hero />
+  <Prices />
+  <Objects />
+  <Process />
+  <Modular />
+  <Repair />
+  <Company />
+  <Contacts />
+  <MobileBar slot="footer" />
+</Base>
